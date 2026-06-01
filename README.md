@@ -1,73 +1,50 @@
-# React + TypeScript + Vite
+# Flowchart Simulator (TypeScript + React Flow)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+TypeScriptで記述した実行ロジック（ステートマシン）と、React Flowによるリッチなインタフェースを組み合わせた、視覚的なフローチャートシミュレーターです。
+<img width="1664" height="1041" alt="スクリーンショット 2026-06-01 121346" src="https://github.com/user-attachments/assets/6ee6fb11-d501-4c95-b305-a4819ab7eb1c" />
 
-Currently, two official plugins are available:
+## 🚀 デモ・特徴
+- **ステップ実行機能**: 処理を1つのノード（ステップ）ごとに手動で進め、データの変化を追うことができます。
+- **自動実行機能**: 指定したインターバルでフローを自動巡回します。
+- **条件分岐のアニメーション**: 判定結果（True/False）に応じて、次に進むルートの線（エッジ）が動的にアニメーションハイライトされます。
+- **データ（Context）のリアルタイム可視化**: ループ処理によって内部の変数（カウント数）が変化していく様子をリアルタイムに確認できます。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🛠️ 技術スタック
+- **Language**: TypeScript 5.x (Strict Mode / `verbatimModuleSyntax` 対応)
+- **Frontend**: React 18.x
+- **Flow Engine**: 自作ステートマシンロジック
+- **UI/Diagram**: `@xyflow/react` (React Flow)
+- **Build Tool**: Vite
 
-## React Compiler
+## 📦 ディレクトリ構造
+```text
+src/
+├── App.tsx             # メインUIコンポーネント (React Flowの描画・制御)
+├── main.tsx            # エントリーポイント
+└── vite-env.d.ts
+💻 ローカルでの起動方法
+リポジトリをクローンし、依存関係をインストールして開発サーバーを起動します。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Bash
+# クローン
+git clone [https://github.com/あなたのユーザー名/flowchart-sim.git](https://github.com/あなたのユーザー名/flowchart-sim.git)
 
-## Expanding the ESLint configuration
+# フォルダへ移動
+cd flowchart-sim
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# パッケージのインストール
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# 開発サーバー起動
+npm run dev
+起動後、ブラウザで http://localhost:5173 にアクセスしてください。
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+📝 今後の拡張予定（Todo）
+[ ] 画面上でノードを動的に追加・編集できるエディタ機能
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+[ ] JSON形式でのフローデータのインポート/エクスポート
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+[ ] より複雑な並行処理（Fork / Join）への対応
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+📄 ライセンス
+MIT License
